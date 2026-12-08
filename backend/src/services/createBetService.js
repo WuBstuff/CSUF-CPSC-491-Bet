@@ -9,6 +9,21 @@ export function createBetService({
   makeJoinCode = () => randomBytes(6).toString("hex").toUpperCase(),
 }) {
   /**
+   * Sprint 6 - Private-only invitation code exposure.
+   *
+   * Keep internal codes for database compatibility,
+   * but do not expose invitation codes for public bets.
+   */
+  function hidePublicCode(bet) {
+    if (bet.visibility !== "public") return bet;
+
+    const sanitized = { ...bet };
+    delete sanitized.join_code;
+
+    return sanitized;
+  }
+
+  /**
    * Create a bet owned by the authenticated user.
    *
    * The repository inserts the bet, creator membership,
@@ -28,12 +43,15 @@ export function createBetService({
 
     for (let attempt = 0; attempt < 5; attempt += 1) {
       try {
-        return betRepository.createBet({
+        const bet = betRepository.createBet({
           ...result.data,
           id: randomUUID(),
           creator_id: authenticatedUserID,
           join_code: makeJoinCode(),
         });
+
+        // Public bets do not expose invitation codes.
+        return hidePublicCode(bet);
       } catch (error) {
         const isCodeCollision =
           error.code === "SQLITE_CONSTRAINT_UNIQUE" &&
@@ -56,14 +74,16 @@ export function createBetService({
    * Retrieve bets created by the authenticated user.
    */
   function listMine(authenticatedUserID) {
-    return betRepository.findByCreatorId(authenticatedUserID);
+    return betRepository
+      .findByCreatorId(authenticatedUserID)
+      .map(hidePublicCode);
   }
 
   /**
    * Retrieve publicly discoverable bets.
    */
   function listPublic() {
-    return betRepository.findPublic();
+    return betRepository.findPublic().map(hidePublicCode);
   }
 
   /**
@@ -114,7 +134,8 @@ export function createBetService({
       is_participant: isParticipant,
     };
 
-    if (!isCreator) {
+    // Only private bet creators may retrieve invitation codes.
+    if (!isCreator || bet.visibility === "public") {
       delete preview.join_code;
     }
 
@@ -192,8 +213,8 @@ export function createBetService({
       is_participant: isParticipant,
     };
 
-    // Preserve the existing creator-only invite-code permission.
-    if (!isCreator) {
+    // Only private bet creators receive invitation codes.
+    if (!isCreator || isPublic) {
       delete result.join_code;
     }
 
