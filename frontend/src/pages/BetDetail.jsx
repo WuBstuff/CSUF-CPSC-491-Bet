@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
@@ -179,11 +178,7 @@ export default function BetDetail() {
         if (bet.options?.length > 0) {
           await joinPublicBet(betId, selectedOptionId);
         } else {
-          await joinPublicBet(
-            betId,
-            undefined,
-            predictionText.trim(),
-          );
+          await joinPublicBet(betId, undefined, predictionText.trim());
         }
       } else {
         // Preserve invitation-code joining for private bets.
@@ -381,8 +376,7 @@ export default function BetDetail() {
       ? (bet.join_code ?? bet.invite_code ?? bet.inviteCode ?? "")
       : "";
 
-  const showInviteSection =
-    isCreator && !usingPreview && !isPublic;
+  const showInviteSection = isCreator && !usingPreview && !isPublic;
 
   async function handleResolve(winningOptionId) {
     setError("");
@@ -731,8 +725,8 @@ export default function BetDetail() {
 
           {isPublic ? (
             <p>
-              This is a public bet. Anyone with an account can join while
-              spots are available. No invite code is required.
+              This is a public bet. Anyone with an account can join while spots
+              are available. No invite code is required.
             </p>
           ) : (
             <p>

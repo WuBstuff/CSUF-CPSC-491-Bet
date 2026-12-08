@@ -1,4 +1,3 @@
-
 import { createBetTestDatabase } from "../helpers/betStateTestUtils.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -82,10 +81,7 @@ test("creation assigns session owner, hides public code and counts creator", asy
   assert.equal(response.body.bet.status, "open");
 
   // Public bets must not expose an invitation code.
-  assert.equal(
-    Object.hasOwn(response.body.bet, "join_code"),
-    false,
-  );
+  assert.equal(Object.hasOwn(response.body.bet, "join_code"), false);
 
   // Preserve the existing database join_code constraint.
   const storedBet = database
@@ -123,20 +119,14 @@ test("SPRINT6-TC01: private creation returns a valid invitation code", async (t)
     .prepare("SELECT join_code FROM bets WHERE id = ?")
     .get(response.body.bet.id);
 
-  assert.equal(
-    storedBet.join_code,
-    response.body.bet.join_code,
-  );
+  assert.equal(storedBet.join_code, response.body.bet.join_code);
 
   const ownerDetails = await request(app)
     .get(`/api/bets/${response.body.bet.id}`)
     .set("x-test-user", "1");
 
   assert.equal(ownerDetails.status, 200);
-  assert.equal(
-    ownerDetails.body.bet.join_code,
-    response.body.bet.join_code,
-  );
+  assert.equal(ownerDetails.body.bet.join_code, response.body.bet.join_code);
 });
 
 /**
@@ -164,10 +154,7 @@ test("SPRINT6-TC02: public bet details hide codes from creator and other users",
     assert.equal(response.body.bet.id, bet.id);
     assert.equal(response.body.bet.visibility, "public");
 
-    assert.equal(
-      Object.hasOwn(response.body.bet, "join_code"),
-      false,
-    );
+    assert.equal(Object.hasOwn(response.body.bet, "join_code"), false);
   }
 });
 
@@ -191,9 +178,7 @@ test("SPRINT6-TC03: creator listing exposes only private invitation codes", asyn
   assert.equal(publicResponse.status, 201);
   assert.equal(privateResponse.status, 201);
 
-  const mine = await request(app)
-    .get("/api/bets")
-    .set("x-test-user", "1");
+  const mine = await request(app).get("/api/bets").set("x-test-user", "1");
 
   assert.equal(mine.status, 200);
   assert.equal(mine.body.bets.length, 2);
@@ -209,17 +194,11 @@ test("SPRINT6-TC03: creator listing exposes only private invitation codes", asyn
   assert.ok(publicBet);
   assert.ok(privateBet);
 
-  assert.equal(
-    Object.hasOwn(publicBet, "join_code"),
-    false,
-  );
+  assert.equal(Object.hasOwn(publicBet, "join_code"), false);
 
   assert.match(privateBet.join_code, /^[0-9A-F]{12}$/);
 
-  assert.equal(
-    privateBet.join_code,
-    privateResponse.body.bet.join_code,
-  );
+  assert.equal(privateBet.join_code, privateResponse.body.bet.join_code);
 });
 
 test("default visibility is private and public listing starts empty", async (t) => {
@@ -260,10 +239,7 @@ test("invalid or client-controlled fields fail with 400 and no writes", async (t
     assert.equal(response.body.error.code, "VALIDATION_ERROR");
   }
 
-  assert.equal(
-    database.prepare("SELECT COUNT(*) AS n FROM bets").get().n,
-    0,
-  );
+  assert.equal(database.prepare("SELECT COUNT(*) AS n FROM bets").get().n, 0);
 });
 
 test("My Bets remains owner-scoped; discovery excludes private bets and codes", async (t) => {
@@ -340,10 +316,7 @@ test("join-code lookup handles private bets, case-insensitivity and live count",
   assert.equal(response.body.bet.max_participants, 2);
 
   // Non-creators must not receive the private invitation code.
-  assert.equal(
-    Object.hasOwn(response.body.bet, "join_code"),
-    false,
-  );
+  assert.equal(Object.hasOwn(response.body.bet, "join_code"), false);
 });
 
 test("join-code lookup validates input and returns 404 for unknown codes", async (t) => {

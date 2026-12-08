@@ -1,4 +1,3 @@
-
 import { randomBytes, randomUUID } from "node:crypto";
 
 import { AppError } from "../errors/AppError.js";

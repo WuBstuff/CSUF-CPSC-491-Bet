@@ -1,4 +1,3 @@
-
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { joinPublicBetApi } from "../services/betApi";
 
@@ -85,10 +84,7 @@ describe("Sprint 6 Direct Public Bet Joining API", () => {
       bet: testBet,
     });
 
-    const result = await joinPublicBetApi(
-      testBet.id,
-      selectedOptionID,
-    );
+    const result = await joinPublicBetApi(testBet.id, selectedOptionID);
 
     expect(result).toEqual(testBet);
 
@@ -157,9 +153,9 @@ describe("Sprint 6 Direct Public Bet Joining API", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     for (const invalidOption of ["", "   ", 123, "a".repeat(101)]) {
-      await expect(
-        joinPublicBetApi(testBet.id, invalidOption),
-      ).rejects.toThrow("Invalid selected answer.");
+      await expect(joinPublicBetApi(testBet.id, invalidOption)).rejects.toThrow(
+        "Invalid selected answer.",
+      );
     }
 
     expect(fetchMock).not.toHaveBeenCalled();
@@ -169,22 +165,10 @@ describe("Sprint 6 Direct Public Bet Joining API", () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
 
-    for (const invalidPrediction of [
-      "",
-      "   ",
-      null,
-      123,
-      "a".repeat(501),
-    ]) {
+    for (const invalidPrediction of ["", "   ", null, 123, "a".repeat(501)]) {
       await expect(
-        joinPublicBetApi(
-          testBet.id,
-          undefined,
-          invalidPrediction,
-        ),
-      ).rejects.toThrow(
-        "Prediction must be between 1 and 500 characters.",
-      );
+        joinPublicBetApi(testBet.id, undefined, invalidPrediction),
+      ).rejects.toThrow("Prediction must be between 1 and 500 characters.");
     }
 
     expect(fetchMock).not.toHaveBeenCalled();
@@ -196,9 +180,7 @@ describe("Sprint 6 Direct Public Bet Joining API", () => {
 
     await expect(
       joinPublicBetApi(testBet.id, "option-001", "Yes"),
-    ).rejects.toThrow(
-      "Choose an option or enter a prediction, not both.",
-    );
+    ).rejects.toThrow("Choose an option or enter a prediction, not both.");
 
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -211,9 +193,9 @@ describe("Sprint 6 Direct Public Bet Joining API", () => {
       },
     });
 
-    await expect(
-      joinPublicBetApi("unavailable-bet"),
-    ).rejects.toThrow("Bet not found.");
+    await expect(joinPublicBetApi("unavailable-bet")).rejects.toThrow(
+      "Bet not found.",
+    );
   });
 
   test("SPRINT6-API09: duplicate participation is rejected", async () => {
@@ -224,9 +206,9 @@ describe("Sprint 6 Direct Public Bet Joining API", () => {
       },
     });
 
-    await expect(
-      joinPublicBetApi(testBet.id),
-    ).rejects.toThrow("Already participating in this bet.");
+    await expect(joinPublicBetApi(testBet.id)).rejects.toThrow(
+      "Already participating in this bet.",
+    );
   });
 
   test("SPRINT6-API10: full public bet rejection is preserved", async () => {
@@ -237,9 +219,9 @@ describe("Sprint 6 Direct Public Bet Joining API", () => {
       },
     });
 
-    await expect(
-      joinPublicBetApi(testBet.id),
-    ).rejects.toThrow("This bet is full.");
+    await expect(joinPublicBetApi(testBet.id)).rejects.toThrow(
+      "This bet is full.",
+    );
   });
 
   test("SPRINT6-API11: locked public bet rejection is preserved", async () => {
@@ -250,9 +232,9 @@ describe("Sprint 6 Direct Public Bet Joining API", () => {
       },
     });
 
-    await expect(
-      joinPublicBetApi(testBet.id),
-    ).rejects.toThrow("This bet is locked.");
+    await expect(joinPublicBetApi(testBet.id)).rejects.toThrow(
+      "This bet is locked.",
+    );
   });
 
   test("SPRINT6-API12: unauthenticated public joining is rejected", async () => {
@@ -263,17 +245,17 @@ describe("Sprint 6 Direct Public Bet Joining API", () => {
       },
     });
 
-    await expect(
-      joinPublicBetApi(testBet.id),
-    ).rejects.toThrow("Authentication required.");
+    await expect(joinPublicBetApi(testBet.id)).rejects.toThrow(
+      "Authentication required.",
+    );
   });
 
   test("SPRINT6-API13: malformed success responses are rejected", async () => {
     mockResponse(201, {});
 
-    await expect(
-      joinPublicBetApi(testBet.id),
-    ).rejects.toThrow("Invalid Join Bet API response.");
+    await expect(joinPublicBetApi(testBet.id)).rejects.toThrow(
+      "Invalid Join Bet API response.",
+    );
   });
 
   test("SPRINT6-API14: missing participation data is rejected", async () => {
@@ -281,9 +263,9 @@ describe("Sprint 6 Direct Public Bet Joining API", () => {
       bet: testBet,
     });
 
-    await expect(
-      joinPublicBetApi(testBet.id),
-    ).rejects.toThrow("Invalid Join Bet API response.");
+    await expect(joinPublicBetApi(testBet.id)).rejects.toThrow(
+      "Invalid Join Bet API response.",
+    );
   });
 
   test("SPRINT6-API15: server failures do not return successful join data", async () => {
@@ -293,9 +275,9 @@ describe("Sprint 6 Direct Public Bet Joining API", () => {
       },
     });
 
-    await expect(
-      joinPublicBetApi(testBet.id),
-    ).rejects.toThrow("Internal server error.");
+    await expect(joinPublicBetApi(testBet.id)).rejects.toThrow(
+      "Internal server error.",
+    );
   });
 
   test("SPRINT6-API16: network failures reject public joining", async () => {
@@ -305,8 +287,8 @@ describe("Sprint 6 Direct Public Bet Joining API", () => {
 
     vi.stubGlobal("fetch", fetchMock);
 
-    await expect(
-      joinPublicBetApi(testBet.id),
-    ).rejects.toThrow("Network unavailable");
+    await expect(joinPublicBetApi(testBet.id)).rejects.toThrow(
+      "Network unavailable",
+    );
   });
 });

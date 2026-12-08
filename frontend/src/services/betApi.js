@@ -1,4 +1,3 @@
-
 /*
  * SCRUM-744 - Bet API integration
  * SCRUM-747 - Sprint 4 Frontend Integration
@@ -261,11 +260,7 @@ export async function joinPublicBetApi(
   selectedOptionID,
   predictionText,
 ) {
-  if (
-    betId === undefined ||
-    betId === null ||
-    String(betId).trim() === ""
-  ) {
+  if (betId === undefined || betId === null || String(betId).trim() === "") {
     throw new Error("A bet ID is required.");
   }
 

@@ -1,4 +1,3 @@
-
 import {
   cleanup,
   fireEvent,
@@ -90,9 +89,7 @@ function enterInviteCode() {
 }
 
 function submitJoin() {
-  fireEvent.click(
-    screen.getByRole("button", { name: "Join Bet" }),
-  );
+  fireEvent.click(screen.getByRole("button", { name: "Join Bet" }));
 }
 
 function submitPrivateJoin() {
@@ -276,9 +273,7 @@ describe("SCRUM-823 Bet Details Answer Selection Regression", () => {
       }),
     );
 
-    joinPublicBet.mockRejectedValue(
-      new Error("This bet is full."),
-    );
+    joinPublicBet.mockRejectedValue(new Error("This bet is full."));
 
     renderBetDetail();
 
@@ -288,9 +283,7 @@ describe("SCRUM-823 Bet Details Answer Selection Regression", () => {
 
     submitJoin();
 
-    expect(
-      await screen.findByText("This bet is full."),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("This bet is full.")).toBeInTheDocument();
 
     expect(screen.getByRole("radio", { name: "Yes" })).toBeChecked();
 
@@ -368,9 +361,7 @@ describe("SCRUM-823 Bet Details Answer Selection Regression", () => {
 
     expect(prediction).toHaveValue("Lakers 112-105");
 
-    expect(
-      screen.getByRole("button", { name: "Join Bet" }),
-    ).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Join Bet" })).toBeEnabled();
 
     expect(screen.queryByLabelText("Invite Code")).not.toBeInTheDocument();
 
@@ -436,9 +427,7 @@ describe("Sprint 6 Public and Private Bet Joining", () => {
 
     await screen.findByRole("heading", { name: "Answer Choices" });
 
-    expect(
-      screen.queryByLabelText("Invite Code"),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Invite Code")).not.toBeInTheDocument();
 
     expect(
       screen.queryByRole("button", {
@@ -446,13 +435,9 @@ describe("Sprint 6 Public and Private Bet Joining", () => {
       }),
     ).not.toBeInTheDocument();
 
-    expect(
-      screen.getByRole("button", { name: "Join Bet" }),
-    ).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Join Bet" })).toBeEnabled();
 
-    expect(
-      screen.getByText(/No invite code is required/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/No invite code is required/i)).toBeInTheDocument();
   });
 
   test("SPRINT6-FE02: public bet creators do not see invitation codes", async () => {
@@ -469,13 +454,9 @@ describe("Sprint 6 Public and Private Bet Joining", () => {
 
     await screen.findByRole("heading", { name: "Answer Choices" });
 
-    expect(
-      screen.queryByText("INVITE823"),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText("INVITE823")).not.toBeInTheDocument();
 
-    expect(
-      document.querySelector(".bet-detail-invite-card"),
-    ).toBeNull();
+    expect(document.querySelector(".bet-detail-invite-card")).toBeNull();
 
     expect(
       screen.getByRole("button", { name: "Lock Bet" }),
@@ -496,9 +477,7 @@ describe("Sprint 6 Public and Private Bet Joining", () => {
 
     await screen.findByRole("heading", { name: "Answer Choices" });
 
-    expect(
-      document.querySelector(".bet-detail-invite-card"),
-    ).not.toBeNull();
+    expect(document.querySelector(".bet-detail-invite-card")).not.toBeNull();
 
     expect(screen.getByText("INVITE823")).toBeInTheDocument();
   });
@@ -555,10 +534,7 @@ describe("Sprint 6 Public and Private Bet Joining", () => {
     submitPrivateJoin();
 
     await waitFor(() => {
-      expect(joinBet).toHaveBeenCalledExactlyOnceWith(
-        "INVITE823",
-        "option-no",
-      );
+      expect(joinBet).toHaveBeenCalledExactlyOnceWith("INVITE823", "option-no");
     });
 
     expect(

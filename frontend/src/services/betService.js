@@ -1,4 +1,3 @@
-
 import {
   createBetApi,
   getMyBetsApi,
@@ -73,11 +72,7 @@ export async function joinBet(inviteCode, selectedOptionID, predictionText) {
  * Join a public bet by its ID without requiring an invitation code.
  * Supports multiple-choice and free-response bets.
  */
-export async function joinPublicBet(
-  betId,
-  selectedOptionID,
-  predictionText
-) {
+export async function joinPublicBet(betId, selectedOptionID, predictionText) {
   return predictionText === undefined
     ? joinPublicBetApi(betId, selectedOptionID)
     : joinPublicBetApi(betId, selectedOptionID, predictionText);
