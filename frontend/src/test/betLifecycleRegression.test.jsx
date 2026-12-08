@@ -549,7 +549,10 @@ describe("Sprint 6 Bet Management regression tests", () => {
   test("canceling Lock Bet keeps the bet open", async () => {
     seedBet();
 
-    vi.stubGlobal("confirm", vi.fn(() => false));
+    vi.stubGlobal(
+      "confirm",
+      vi.fn(() => false),
+    );
 
     renderApplication(`/bets/${betId}`);
 
@@ -572,15 +575,11 @@ describe("Sprint 6 Bet Management regression tests", () => {
     seedBet();
 
     getBet.mockResolvedValueOnce(snapshot(savedBet));
-    getBet.mockRejectedValueOnce(
-      new Error("Unable to refresh bet details."),
-    );
+    getBet.mockRejectedValueOnce(new Error("Unable to refresh bet details."));
 
     renderApplication(`/bets/${betId}`);
 
-    fireEvent.click(
-      await screen.findByRole("button", { name: "Lock Bet" }),
-    );
+    fireEvent.click(await screen.findByRole("button", { name: "Lock Bet" }));
 
     expect(
       await screen.findByText(
