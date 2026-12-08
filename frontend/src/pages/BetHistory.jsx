@@ -26,7 +26,6 @@ function nonEmptyText(value) {
   return typeof value === "string" && value.trim() ? value.trim() : null;
 }
 
-
 function isFreeResponseBet(bet) {
   if (bet.answer_type) {
     return bet.answer_type === "free_response";
@@ -41,7 +40,6 @@ function isFreeResponseBet(bet) {
       ))
   );
 }
-
 
 function FreeResponsePredictions({ bet }) {
   const participants = Array.isArray(bet.participants)
